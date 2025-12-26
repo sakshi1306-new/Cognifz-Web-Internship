@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+    color: #1f2937;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    color: white;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* SECTIONS */
+section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #111827;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* LIGHTBOX */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+}
+
+.lightbox:target {
+    display: flex;
+}
+
+/* SLIDESHOW */
+.slideshow {
+    max-width: 900px;
+    height: 420px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.slides {
+    display: flex;
+    width: 600%;
+    animation: slide 30s ease-in-out infinite;
+}
+
+.slides img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+/* SLIDE ANIMATION */
+@keyframes slide {
+    0% { transform: translateX(0); }
+    16% { transform: translateX(-100%); }
+    32% { transform: translateX(-200%); }
+    48% { transform: translateX(-300%); }
+    64% { transform: translateX(-400%); }
+    80% { transform: translateX(-500%); }
+    100% { transform: translateX(0); }
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111827;
+    color: #9ca3af;
+    font-size: 14px;
+}
